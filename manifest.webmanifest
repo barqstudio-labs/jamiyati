@@ -1,0 +1,17 @@
+{
+  "name": "جمعيتي — متابعة الجمعية",
+  "short_name": "جمعيتي",
+  "description": "تتبّع الجمعية الشهرية: ترتيب القبض ومن دفع ومن لم يدفع. يعمل بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f4ec",
+  "theme_color": "#7a4b12",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
