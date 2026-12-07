@@ -58,7 +58,7 @@
         var p = C.progress(g);
         return h('button', { class: 'item', type: 'button', onclick: function () { go('group', g.id); } }, [
           h('b', { text: g.name }),
-          h('span', { class: 'muted', text: num(g.members.length) + ' أعضاء · ' + money(g.amount) + ' ' + unitName(g.unit) }),
+          h('span', { class: 'muted', text: num(g.members.length) + ' أعضاء، ' + money(g.amount) + ' ' + unitName(g.unit) }),
           h('span', { class: 'bar' }, [h('i', { style: 'width:' + Math.round(100 * p.done / p.total) + '%' })]),
           h('span', { class: 'muted small-t', text: 'تم دفع ' + num(p.done) + ' من ' + num(p.total) + ' قسطًا' })
         ]);
@@ -116,7 +116,7 @@
     var members = h('textarea', { id: 'fMembers', rows: '8', placeholder: 'اسم في كل سطر\nبترتيب القبض', oninput: function (e) { f.members = e.target.value; update(); } }, []);
     members.value = f.members;
     var count = h('p', { class: 'hint', id: 'fCount' });
-    function update() { var n = C.parseMembers(members.value).length; count.textContent = 'عدد الأعضاء: ' + num(n) + (n ? ' · إجمالي كل دور: ' + (C.parseAmount(amount.value) ? money(C.parseAmount(amount.value) * n) : '—') : ''); }
+    function update() { var n = C.parseMembers(members.value).length; count.textContent = 'عدد الأعضاء: ' + num(n) + (n ? '، إجمالي كل دور: ' + (C.parseAmount(amount.value) ? money(C.parseAmount(amount.value) * n) : '—') : ''); }
     amount.addEventListener('input', update);
     update();
     var shuffle = h('button', { class: 'ghost small', type: 'button', id: 'btnShuffle', text: 'ترتيب عشوائي للأسماء', onclick: function () {
@@ -186,7 +186,7 @@
         h('h2', { text: g.name }),
         h('button', { class: 'ghost small', type: 'button', text: 'رجوع', onclick: function () { go('home'); } })
       ]),
-      h('p', { class: 'muted', text: num(g.members.length) + ' أعضاء · ' + money(g.amount) + ' ' + unitName(g.unit) + ' · يقبض صاحب الدور ' + money(g.amount * g.members.length) }),
+      h('p', { class: 'muted', text: num(g.members.length) + ' أعضاء، ' + money(g.amount) + ' ' + unitName(g.unit) + '، يقبض صاحب الدور ' + money(g.amount * g.members.length) }),
       h('span', { class: 'bar big' }, [h('i', { style: 'width:' + Math.round(100 * prog.done / prog.total) + '%' })]),
       h('p', { class: 'muted small-t', text: 'تم دفع ' + num(prog.done) + ' من ' + num(prog.total) + ' قسطًا في كل الأدوار' })
     ]));
@@ -194,7 +194,7 @@
     var curCard = h('section', { class: 'card cur', id: 'curCard' }, [
       h('h2', { text: 'الدور الحالي: ' + num(cur + 1) + ' من ' + num(g.members.length) }),
       h('p', { class: 'big-line' }, ['يقبض: ', h('b', { text: sched[cur].collector.name })]),
-      h('p', { class: 'muted', text: 'الموعد: ' + dateAr(sched[cur].date) + ' · المطلوب ' + money(sched[cur].expected) }),
+      h('p', { class: 'muted', text: 'الموعد: ' + dateAr(sched[cur].date) + '، المطلوب ' + money(sched[cur].expected) }),
       h('p', { class: curSum.complete ? 'ok' : 'due', id: 'curStatus', text: curSum.complete ? 'الجميع دفع في هذا الدور.' : 'لم يدفع (' + num(curSum.missing.length) + '): ' + names(curSum.missing) }),
       h('div', { class: 'acts start' }, [copyBtn])
     ]);
@@ -205,7 +205,7 @@
       var rs = C.roundSummary(g, i);
       var det = h('details', { class: 'round' + (i === cur ? ' is-cur' : ''), open: i === cur, 'data-round': String(i) });
       var sum = h('summary', {}, [
-        h('span', { class: 'r-main' }, [h('b', { text: 'الدور ' + num(i + 1) }), ' · ' + dateAr(s.date)]),
+        h('span', { class: 'r-main' }, [h('b', { text: 'الدور ' + num(i + 1) }), '، ' + dateAr(s.date)]),
         h('span', { class: 'r-sub', text: 'يقبض: ' + s.collector.name }),
         h('span', { class: 'r-count' + (rs.complete ? ' full' : ''), text: num(rs.paid.length) + '/' + num(g.members.length) })
       ]);
