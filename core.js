@@ -147,7 +147,20 @@
     return { groups: out };
   }
 
-  return { parseISO: parseISO, roundDate: roundDate, parseAmount: parseAmount, parseMembers: parseMembers, validate: validate,
+  /* Arabic count phrase. w = {zero, one, two, few, many}; fmt formats the digits. */
+  function countPhrase(n, w, fmt) {
+    var f = fmt || String;
+    if (n === 0) return w.zero;
+    if (n === 1) return w.one;
+    if (n === 2) return w.two;
+    return f(n) + ' ' + (n >= 3 && n <= 10 ? w.few : w.many);
+  }
+  var WORDS = {
+    installments: { zero: 'لا أقساط', one: 'قسط واحد', two: 'قسطان', few: 'أقساط', many: 'قسطًا' },
+    members: { zero: 'لا أعضاء', one: 'عضو واحد', two: 'عضوان', few: 'أعضاء', many: 'عضوًا' }
+  };
+
+  return { countPhrase: countPhrase, WORDS: WORDS, parseISO: parseISO, roundDate: roundDate, parseAmount: parseAmount, parseMembers: parseMembers, validate: validate,
     key: key, schedule: schedule, roundSummary: roundSummary, currentRound: currentRound, memberSummary: memberSummary,
     progress: progress, sanitizeBackup: sanitizeBackup, MAX_MEMBERS: MAX_MEMBERS };
 });
