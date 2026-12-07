@@ -205,8 +205,8 @@
       var rs = C.roundSummary(g, i);
       var det = h('details', { class: 'round' + (i === cur ? ' is-cur' : ''), open: i === cur, 'data-round': String(i) });
       var sum = h('summary', {}, [
-        h('span', { class: 'r-main' }, [h('b', { text: 'الدور ' + num(i + 1) }), '، ' + dateAr(s.date)]),
-        h('span', { class: 'r-sub', text: 'يقبض: ' + s.collector.name }),
+        h('span', { class: 'r-main' }, [h('b', { text: 'الدور ' + num(i + 1) })]),
+        h('span', { class: 'r-sub', text: dateAr(s.date) + ' — يقبض: ' + s.collector.name }),
         h('span', { class: 'r-count' + (rs.complete ? ' full' : ''), text: num(rs.paid.length) + '/' + num(g.members.length) })
       ]);
       var box = h('div', { class: 'checks' });
