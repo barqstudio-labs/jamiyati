@@ -53,5 +53,14 @@ t('backup rejects bad group', () => assert.ok(C.sanitizeBackup({ groups: [{ name
 t('backup trims huge names', () => { const r = C.sanitizeBackup({ groups: [mk(['x'.repeat(500), 'ب'])] }); assert.strictEqual(r.groups[0].members[0].name.length, 60); });
 t('backup html kept as text only', () => { const r = C.sanitizeBackup({ groups: [mk(['<img src=x onerror=1>', 'ب'])] }); assert.strictEqual(r.groups[0].members[0].name, '<img src=x onerror=1>'); });
 t('backup keeps paid with remapped ids', () => { const g = mk(['أ', 'ب']); g.members[0].id = 'zzz'; g.paid = { 'zzz:1': true }; const r = C.sanitizeBackup({ groups: [g] }); assert.deepStrictEqual(Object.keys(r.groups[0].paid), ['m0:1']); });
+const W = C.WORDS.installments, id = (n) => String(n);
+t('plural zero', () => assert.strictEqual(C.countPhrase(0, W, id), 'لا أقساط'));
+t('plural one', () => assert.strictEqual(C.countPhrase(1, W, id), 'قسط واحد'));
+t('plural two', () => assert.strictEqual(C.countPhrase(2, W, id), 'قسطان'));
+t('plural three', () => assert.strictEqual(C.countPhrase(3, W, id), '3 أقساط'));
+t('plural ten', () => assert.strictEqual(C.countPhrase(10, W, id), '10 أقساط'));
+t('plural eleven', () => assert.strictEqual(C.countPhrase(11, W, id), '11 قسطًا'));
+t('plural 36', () => assert.strictEqual(C.countPhrase(36, W, id), '36 قسطًا'));
+t('members plural', () => { const M = C.WORDS.members; assert.deepStrictEqual([2, 5, 12].map((n) => C.countPhrase(n, M, id)), ['عضوان', '5 أعضاء', '12 عضوًا']); });
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
