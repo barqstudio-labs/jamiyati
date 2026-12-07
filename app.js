@@ -41,6 +41,10 @@
     var d = new Date();
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
+  function cp(n, kind) { return C.countPhrase(n, C.WORDS[kind], num); }
+  function paidText(done, total) {
+    return (done === 0 ? 'لم يُدفع أي قسط' : 'تم دفع ' + cp(done, 'installments')) + ' من ' + num(total);
+  }
   function unitName(u) { return u === 'week' ? 'أسبوعيًا' : 'شهريًا'; }
   function find(id) { return groups.filter(function (g) { return g.id === id; })[0]; }
 
@@ -58,9 +62,9 @@
         var p = C.progress(g);
         return h('button', { class: 'item', type: 'button', onclick: function () { go('group', g.id); } }, [
           h('b', { text: g.name }),
-          h('span', { class: 'muted', text: num(g.members.length) + ' أعضاء، ' + money(g.amount) + ' ' + unitName(g.unit) }),
+          h('span', { class: 'muted', text: cp(g.members.length, 'members') + '، ' + money(g.amount) + ' ' + unitName(g.unit) }),
           h('span', { class: 'bar' }, [h('i', { style: 'width:' + Math.round(100 * p.done / p.total) + '%' })]),
-          h('span', { class: 'muted small-t', text: 'تم دفع ' + num(p.done) + ' من ' + num(p.total) + ' قسطًا' })
+          h('span', { class: 'muted small-t', text: paidText(p.done, p.total) })
         ]);
       })) : h('p', { class: 'empty', text: 'لا توجد جمعيات بعد. اضغط «جمعية جديدة» وأدخل الأسماء بترتيب القبض.' })
     ]));
@@ -159,8 +163,12 @@
     t.push('جمعية ' + g.name);
     t.push('الدور ' + num(i + 1) + ' من ' + num(g.members.length) + ' (' + dateAr(s.date) + ')');
     t.push('يقبض: ' + s.collector.name + ' (' + money(s.expected) + ')');
-    t.push(rs.paid.length ? 'دفعوا (' + num(rs.paid.length) + '): ' + names(rs.paid) : 'لم يدفع أحد بعد');
-    t.push(rs.missing.length ? 'لم يدفعوا (' + num(rs.missing.length) + '): ' + names(rs.missing) : 'الجميع دفع ✔');
+    if (!rs.paid.length) t.push('لم يدفع أحد بعد');
+    else if (!rs.missing.length) t.push('الجميع دفع ✔');
+    else {
+      t.push('دفعوا (' + num(rs.paid.length) + '): ' + names(rs.paid));
+      t.push('لم يدفعوا (' + num(rs.missing.length) + '): ' + names(rs.missing));
+    }
     return t.join('\n');
   }
 
@@ -186,9 +194,9 @@
         h('h2', { text: g.name }),
         h('button', { class: 'ghost small', type: 'button', text: 'رجوع', onclick: function () { go('home'); } })
       ]),
-      h('p', { class: 'muted', text: num(g.members.length) + ' أعضاء، ' + money(g.amount) + ' ' + unitName(g.unit) + '، يقبض صاحب الدور ' + money(g.amount * g.members.length) }),
+      h('p', { class: 'muted', text: cp(g.members.length, 'members') + '، ' + money(g.amount) + ' ' + unitName(g.unit) + '، يقبض صاحب الدور ' + money(g.amount * g.members.length) }),
       h('span', { class: 'bar big' }, [h('i', { style: 'width:' + Math.round(100 * prog.done / prog.total) + '%' })]),
-      h('p', { class: 'muted small-t', text: 'تم دفع ' + num(prog.done) + ' من ' + num(prog.total) + ' قسطًا في كل الأدوار' })
+      h('p', { class: 'muted small-t', text: paidText(prog.done, prog.total) + ' في كل الأدوار' })
     ]));
 
     var curCard = h('section', { class: 'card cur', id: 'curCard' }, [
@@ -234,7 +242,7 @@
       h('thead', {}, [h('tr', {}, [h('th', { text: 'العضو' }), h('th', { text: 'دفع' }), h('th', { text: 'متأخر' })])]),
       h('tbody', {}, ms.map(function (r) {
         return h('tr', {}, [h('td', { text: r.member.name }), h('td', { text: num(r.paidCount) + ' من ' + num(g.members.length) }),
-          h('td', { class: r.owed ? 'due' : 'ok', text: r.owed ? money(r.owed) + ' (' + num(r.overdue.length) + ' قسط)' : '—' })]);
+          h('td', { class: r.owed ? 'due' : 'ok', text: r.owed ? money(r.owed) + ' (' + cp(r.overdue.length, 'installments') + ')' : '—' })]);
       }))
     ]);
     frag.appendChild(h('section', { class: 'card' }, [h('h2', { text: 'حساب كل عضو حتى اليوم' }), h('div', { class: 'tbl-wrap' }, [tbl]),
