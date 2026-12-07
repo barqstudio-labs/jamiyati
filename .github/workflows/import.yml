@@ -1,0 +1,21 @@
+name: import
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import source files
+        run: |
+          set -e
+          curl -L --fail -o site.tar.gz "https://drive.usercontent.google.com/download?id=1qcyJY5mabxc8HfIv2lzAoVOVyDczKq5P&export=download&confirm=t"
+          tar -xzf site.tar.gz
+          rm site.tar.gz
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add application source" || echo "nothing to commit"
+          git push
