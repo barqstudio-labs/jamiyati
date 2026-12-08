@@ -60,7 +60,23 @@
     });
   }
 
-  window.Nawa = { toast: toast, applyTheme: apply, toggleTheme: toggle };
+  /* جمع وتمييز عربي موحّد: ٠ -> zero · ١ -> one · ٢ -> two · ٣-١٠ -> few · ١١+ -> many
+     الاستخدام: Nawa.arCount(3, { zero:'لا وثائق', one:'وثيقة واحدة', two:'وثيقتان', few:'وثائق', many:'وثيقة' }) */
+  function arDigits(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; });
+  }
+  function arCount(n, forms) {
+    n = Math.abs(Math.trunc(Number(n) || 0));
+    forms = forms || {};
+    var last2 = n % 100;
+    if (n === 0) return forms.zero || ('\u0644\u0627 ' + (forms.few || ''));
+    if (n === 1) return forms.one || (arDigits(1) + ' ' + (forms.few || ''));
+    if (n === 2) return forms.two || (arDigits(2) + ' ' + (forms.few || ''));
+    if (last2 >= 3 && last2 <= 10) return arDigits(n) + ' ' + (forms.few || '');
+    return arDigits(n) + ' ' + (forms.many || forms.few || '');
+  }
+
+  window.Nawa = { toast: toast, applyTheme: apply, toggleTheme: toggle, arCount: arCount, arDigits: arDigits };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
