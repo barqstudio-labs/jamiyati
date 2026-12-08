@@ -1,5 +1,5 @@
-const CACHE = 'jamiyati-v4';
-const ASSETS = ['./', './index.html', './core.js', './app.js', './styles.css', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'jamiyati-v5';
+const ASSETS = ['./nawa.js', './', './index.html', './core.js', './app.js', './styles.css', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
