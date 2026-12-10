@@ -4,3 +4,6 @@
 .topbar { min-height: var(--header-h); }
 .topbar .brand-mark { display: none; }
 .topbar .brand-name { font-size: 22px; }
+/* زاوية الكارت ١٢ وحشو ٢٠ · وصف الهيدر ١٣ */
+.card { border-radius: 12px; padding: 20px; }
+.brand-tag { font-size: 13px; }
