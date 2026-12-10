@@ -1,0 +1,6 @@
+/* ---------- تشريح الغلاف (مواصفة ٩ ديسمبر) — جمعياتي ---------- */
+/* المحور ١ — h-hero: ٧٢px · وورد-مارك ٢٢px · بلا مربع */
+:root { --header-h: 72px; }
+.topbar { min-height: var(--header-h); }
+.topbar .brand-mark { display: none; }
+.topbar .brand-name { font-size: 22px; }
